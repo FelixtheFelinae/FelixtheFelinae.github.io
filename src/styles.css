@@ -123,6 +123,7 @@ nav a:focus-visible {
 .mobile-menu { display: none; }
 
 .hero {
+  scroll-margin-top: 88px;
   padding: clamp(38px, 7vw, 92px) 0 clamp(56px, 7vw, 96px);
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -189,8 +190,7 @@ nav a:focus-visible {
 :root[data-theme="dark"] .portrait-night { display: block; }
 
 .eyebrow,
-.section-label,
-.section-kicker {
+.section-label {
   margin: 0 0 9px;
   color: var(--accent);
   font-family: var(--sans);
@@ -205,12 +205,6 @@ nav a:focus-visible {
   line-height: 1.08;
   letter-spacing: -0.055em;
 }
-.handle {
-  margin: 5px 0 0;
-  color: var(--faint);
-  font-family: var(--sans);
-  font-size: 0.87rem;
-}
 .intro {
   max-width: 670px;
   margin: 25px 0 0;
@@ -218,6 +212,7 @@ nav a:focus-visible {
   font-size: 1.08rem;
   line-height: 1.72;
 }
+.intro p + p { margin-top: 6px; }
 .hero-links {
   margin-top: 25px;
   display: flex;
@@ -272,42 +267,12 @@ nav a:focus-visible {
   height: 16px;
   fill: currentColor;
 }
-.interest-list {
-  margin: 31px 0 0;
-  padding: 16px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px 21px;
-  border-top: 1px solid var(--line);
-  list-style: none;
-}
-.interest-list li {
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.79rem;
-}
-.interest-list li:not(:last-child)::after {
-  content: "·";
-  margin-left: 21px;
-  color: var(--accent);
-}
-
 .content-section,
 .contact-section {
   scroll-margin-top: 88px;
   padding: 78px 0;
   border-top: 1px solid var(--line);
 }
-.about-section {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 56px;
-}
-.section-kicker {
-  color: var(--muted);
-  font-weight: 600;
-}
-.about-copy h2,
 .section-heading h2,
 .contact-section h2 {
   margin: 0;
@@ -317,11 +282,6 @@ nav a:focus-visible {
   line-height: 1.18;
   letter-spacing: -0.025em;
 }
-.prose-columns {
-  max-width: 710px;
-  margin-top: 28px;
-}
-.prose-columns p,
 .section-intro,
 .publication-status p,
 .project-copy p,
@@ -330,10 +290,6 @@ nav a:focus-visible {
   margin: 0;
   color: var(--muted);
 }
-.prose-columns p {
-  line-height: 1.75;
-}
-.prose-columns p + p { margin-top: 17px; }
 .section-heading {
   margin-bottom: 33px;
   display: grid;
@@ -553,7 +509,6 @@ footer {
     bottom: 5%;
   }
   .project-list { grid-template-columns: 1fr; }
-  .about-section,
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 22px;
@@ -580,8 +535,6 @@ footer {
     width: min(calc(100% - 32px), var(--max-width));
   }
   .intro { font-size: 1rem; }
-  .interest-list { gap: 6px 13px; }
-  .interest-list li:not(:last-child)::after { margin-left: 13px; }
   .project-copy h3 { font-size: 1.25rem; }
   .project-copy li:not(:last-child)::after { margin-left: 12px; }
   .project-copy ul { gap: 6px 12px; }

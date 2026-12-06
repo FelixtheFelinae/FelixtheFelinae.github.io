@@ -100,7 +100,6 @@ export function App({ projectPage }: { projectPage: boolean }) {
 
       <footer>
         <span>© 2026 Zimo Zhou</span>
-        <span>Robotics · Embodied Intelligence</span>
       </footer>
     </div>
   );
@@ -115,16 +114,14 @@ function HomePage() {
 
   return (
     <main id="home">
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero" id="about" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">Robotics and embodied intelligence</p>
+          <p className="eyebrow">Agentic Robotics</p>
           <h1 id="hero-title">Zimo Zhou</h1>
-          <p className="handle">@FelixtheFelinae</p>
-          <p className="intro">
-            I work on robotic systems that connect perception, control and physical interaction.
-            I am especially interested in machines that can operate reliably outside carefully
-            controlled laboratory settings.
-          </p>
+          <div className="intro">
+            <p>Undergraduate at Huazhong University of Science and Technology (2024 entry)</p>
+            <p>Intern at SOAR Lab, Nanjing University</p>
+          </div>
 
           <div className="hero-links">
             <a className="primary-link" href="#projects">
@@ -134,37 +131,9 @@ function HomePage() {
               <GitHubIcon /> GitHub
             </a>
           </div>
-
-          <ul className="interest-list" aria-label="Research interests">
-            <li>Robot Design</li>
-            <li>Manipulation</li>
-            <li>Machine Perception</li>
-            <li>Embodied AI</li>
-          </ul>
         </div>
 
         <LunarScene />
-      </section>
-
-      <section className="content-section about-section" id="about">
-        <div className="section-kicker">
-          <span>About</span>
-        </div>
-        <div className="about-copy">
-          <h2>Research interests</h2>
-          <div className="prose-columns">
-            <p>
-              My interests sit across robotics hardware, perception and control. I enjoy working on
-              complete systems: from mechanical constraints and embedded implementation to the software
-              that turns sensing into useful action.
-            </p>
-            <p>
-              Recent work includes a wall-climbing quadruped, dexterous-hand integration and practical
-              perception-to-control pipelines. I use this site to keep the outcomes, decisions and
-              lessons from that work in one place.
-            </p>
-          </div>
-        </div>
       </section>
 
       <section className="content-section" id="publications">
