@@ -9,7 +9,11 @@ createRoot(root).render(
   <StrictMode>
     <App
       locale={document.documentElement.lang === "zh-CN" ? "zh" : "en"}
-      projectPage={root.dataset.page === "real-to-sim"}
+      page={
+        root.dataset.page === "real-to-sim" || root.dataset.page === "deeply-discouraged"
+          ? root.dataset.page
+          : "home"
+      }
     />
   </StrictMode>,
 );

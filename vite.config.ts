@@ -11,6 +11,7 @@ export default defineConfig({
         "projects/real-to-sim/index.html",
         "zh/index.html",
         "zh/projects/real-to-sim/index.html",
+        "zh/notes/deeply-discouraged/index.html",
       ],
     },
   },

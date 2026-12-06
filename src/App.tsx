@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { DeeplyDiscouraged, deeplyDiscouragedPath, deeplyDiscouragedTitle } from "./components/DeeplyDiscouraged";
 import { RealToSim } from "./components/RealToSim";
 import { LunarScene } from "./components/LunarScene";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -38,10 +39,12 @@ function subscribeToHash(listener: () => void) {
   return () => window.removeEventListener("hashchange", listener);
 }
 
-function LanguageLink({ locale, projectPage }: { locale: Locale; projectPage: boolean }) {
+export type Page = "home" | "real-to-sim" | "deeply-discouraged";
+
+function LanguageLink({ locale, page }: { locale: Locale; page: Page }) {
   const alternate = locale === "zh" ? "en" : "zh";
   const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash);
-  const destination = homePaths[alternate] + (projectPage ? realToSimPath : hash);
+  const destination = homePaths[alternate] + (page === "home" ? hash : realToSimPath);
 
   return (
     <a className="language-link" href={destination} hrefLang={alternate} lang={alternate}>
@@ -50,8 +53,8 @@ function LanguageLink({ locale, projectPage }: { locale: Locale; projectPage: bo
   );
 }
 
-export function App({ projectPage, locale }: { projectPage: boolean; locale: Locale }) {
-  const home = projectPage ? homePaths[locale] : "";
+export function App({ page, locale }: { page: Page; locale: Locale }) {
+  const home = page === "home" ? "" : homePaths[locale];
   const copy = homeCopy[locale];
 
   return (
@@ -66,12 +69,14 @@ export function App({ projectPage, locale }: { projectPage: boolean; locale: Loc
             <summary>{copy.menu}</summary>
             <Navigation home={home} locale={locale} />
           </details>
-          <LanguageLink locale={locale} projectPage={projectPage} />
+          {page !== "deeply-discouraged" && <LanguageLink locale={locale} page={page} />}
           <ThemeToggle label={copy.themeLabel} />
         </div>
       </header>
 
-      {projectPage ? <RealToSim locale={locale} /> : <HomePage locale={locale} />}
+      {page === "home" && <HomePage locale={locale} />}
+      {page === "real-to-sim" && <RealToSim locale={locale} />}
+      {page === "deeply-discouraged" && <DeeplyDiscouraged />}
 
       <footer>
         <span>© 2026 Zimo Zhou</span>
@@ -182,6 +187,11 @@ function HomePage({ locale }: { locale: Locale }) {
 
       <section className="content-section notes-section" id="blog" aria-labelledby="notes-title">
         <h2 id="notes-title">{copy.nav[3]}</h2>
+        <a className="note-entry" href={deeplyDiscouragedPath} hrefLang="zh-CN">
+          <span lang="en">{deeplyDiscouragedTitle}</span>
+          {locale === "en" && <span className="note-language">In Chinese</span>}
+          <span aria-hidden="true">→</span>
+        </a>
       </section>
 
       <section className="contact-section" id="contact">
