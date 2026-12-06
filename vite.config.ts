@@ -4,5 +4,10 @@ import { defineConfig } from "vite";
 export default defineConfig({
   base: "/",
   plugins: [react()],
+  build: {
+    rolldownOptions: {
+      input: ["index.html", "projects/real-to-sim/index.html"],
+    },
+  },
 });
 

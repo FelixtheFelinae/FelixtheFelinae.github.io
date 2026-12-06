@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { RealToSim, realToSimPath } from "./components/RealToSim";
 import { LunarScene } from "./components/LunarScene";
 import { ThemeToggle } from "./components/ThemeToggle";
 
@@ -19,11 +21,12 @@ const projects = [
     accent: "magenta",
   },
   {
-    title: "Real-to-Sim Scene Generation",
+    title: "SceneCreator: Real-to-Sim Scene Generation",
     description:
-      "An experimental workflow that turns observations of real-world setups into simulation scenes for robotics research.",
+      "A research prototype that builds articulated simulation assets from text, photos and videos and assembles them into OpenUSD scenes.",
     tags: ["Real-to-Sim", "Scene generation", "Robot simulation"],
-    status: "Private prototype. Open-source release under consideration.",
+    status: "Private research prototype",
+    href: realToSimPath,
     accent: "lime",
   },
 ];
@@ -64,198 +67,218 @@ const ExternalIcon = () => (
   </svg>
 );
 
-const Navigation = ({ className = "" }: { className?: string }) => (
+const Navigation = ({ className = "", home }: { className?: string; home: string }) => (
   <nav className={className} aria-label="Primary navigation">
-    <a href="#about">About</a>
-    <a href="#publications">Publications</a>
-    <a href="#projects">Projects</a>
-    <a href="#blog">Notes</a>
-    <a href="#contact">Contact</a>
+    <a href={`${home}#about`}>About</a>
+    <a href={`${home}#publications`}>Publications</a>
+    <a href={`${home}#projects`}>Projects</a>
+    <a href={`${home}#blog`}>Notes</a>
+    <a href={`${home}#contact`}>Contact</a>
   </nav>
 );
 
-export function App() {
+export function App({ projectPage }: { projectPage: boolean }) {
+  const home = projectPage ? "/" : "";
+
   return (
     <div className="site-shell">
       <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="Zimo Zhou, home">
+        <a className="wordmark" href={`${home}#home`} aria-label="Zimo Zhou, home">
           Zimo Zhou
         </a>
         <div className="header-controls">
-          <Navigation className="desktop-nav" />
+          <Navigation className="desktop-nav" home={home} />
           <details className="mobile-menu">
             <summary>Menu</summary>
-            <Navigation />
+            <Navigation home={home} />
           </details>
           <ThemeToggle />
         </div>
       </header>
 
-      <main id="home">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow">Robotics and embodied intelligence</p>
-            <h1 id="hero-title">Zimo Zhou</h1>
-            <p className="handle">@FelixtheFelinae</p>
-            <p className="intro">
-              I work on robotic systems that connect perception, control and physical interaction.
-              I am especially interested in machines that can operate reliably outside carefully
-              controlled laboratory settings.
-            </p>
-
-            <div className="hero-links">
-              <a className="primary-link" href="#projects">
-                View projects <ArrowIcon />
-              </a>
-              <a className="icon-link" href="https://github.com/FelixtheFelinae" target="_blank" rel="noreferrer">
-                <GitHubIcon /> GitHub
-              </a>
-            </div>
-
-            <ul className="interest-list" aria-label="Research interests">
-              <li>Robot Design</li>
-              <li>Manipulation</li>
-              <li>Machine Perception</li>
-              <li>Embodied AI</li>
-            </ul>
-          </div>
-
-          <LunarScene />
-        </section>
-
-        <section className="content-section about-section" id="about">
-          <div className="section-kicker">
-            <span>About</span>
-          </div>
-          <div className="about-copy">
-            <h2>Research interests</h2>
-            <div className="prose-columns">
-              <p>
-                My interests sit across robotics hardware, perception and control. I enjoy working on
-                complete systems: from mechanical constraints and embedded implementation to the software
-                that turns sensing into useful action.
-              </p>
-              <p>
-                Recent work includes a wall-climbing quadruped, dexterous-hand integration and practical
-                perception-to-control pipelines. I use this site to keep the outcomes, decisions and
-                lessons from that work in one place.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="content-section" id="publications">
-          <div className="section-heading">
-            <div>
-              <p className="section-label">Research</p>
-              <h2>Publications</h2>
-            </div>
-            <p className="section-intro">
-              Papers and technical reports, listed with links to the manuscript, code and project page.
-            </p>
-          </div>
-          <div className="publication-status">
-            <div>
-              <h3>No formal publications listed yet</h3>
-              <p>
-                Until there is finished work to cite, implementation details and open-source records
-                are available in the projects section.
-              </p>
-            </div>
-            <a href="#projects">Explore projects <ArrowIcon /></a>
-          </div>
-        </section>
-
-        <section className="content-section" id="projects">
-          <div className="section-heading">
-            <div>
-              <p className="section-label">Work</p>
-              <h2>Projects</h2>
-            </div>
-            <p className="section-intro">
-              Robotics projects documented through the problem, the system and the contribution.
-            </p>
-          </div>
-
-          <div className="project-list">
-            {projects.map((project) => {
-              const className = `project-card project-${project.accent}`;
-              const copy = (
-                <div className="project-copy">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  {project.status && <p className="project-status">{project.status}</p>}
-                  <ul aria-label={`${project.title} topics`}>
-                    {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
-                </div>
-              );
-
-              return project.href ? (
-                <a className={className} href={project.href} target="_blank" rel="noreferrer" key={project.title}>
-                  {copy}
-                  <span className="project-open" aria-label="Open project"><ExternalIcon /></span>
-                </a>
-              ) : (
-                <article className={className} key={project.title}>{copy}</article>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="content-section" id="blog">
-          <div className="section-heading">
-            <div>
-              <p className="section-label">Writing</p>
-              <h2>Notes</h2>
-            </div>
-            <p className="section-intro">
-              Short writing on research, engineering choices and life around the work.
-            </p>
-          </div>
-
-          <div className="note-list">
-            {notes.map((note) => {
-              const body = (
-                <>
-                  <div className="note-meta"><span>{note.type}</span><span>{note.date}</span></div>
-                  <h3>{note.title}</h3>
-                  <p>{note.summary}</p>
-                  {note.href && <span className="note-arrow"><ExternalIcon /></span>}
-                </>
-              );
-
-              return note.href ? (
-                <a className="note-row" href={note.href} target="_blank" rel="noreferrer" key={note.title}>
-                  {body}
-                </a>
-              ) : (
-                <article className="note-row" key={note.title}>{body}</article>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="contact-section" id="contact">
-          <div className="contact-grid">
-            <h2>Contact</h2>
-            <div>
-              <p>
-                I am interested in conversations about robots, embodied systems and practical hardware.
-                GitHub is currently the best place to find my work and get in touch.
-              </p>
-              <a className="primary-link" href="https://github.com/FelixtheFelinae" target="_blank" rel="noreferrer">
-                Find me on GitHub <ExternalIcon />
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
+      {projectPage ? <RealToSim /> : <HomePage />}
 
       <footer>
         <span>© 2026 Zimo Zhou</span>
         <span>Robotics · Embodied Intelligence</span>
       </footer>
     </div>
+  );
+}
+
+function HomePage() {
+  useEffect(() => {
+    // Direct links can arrive before React has rendered the section targets.
+    const section = document.getElementById(window.location.hash.slice(1));
+    section?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  return (
+    <main id="home">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="eyebrow">Robotics and embodied intelligence</p>
+          <h1 id="hero-title">Zimo Zhou</h1>
+          <p className="handle">@FelixtheFelinae</p>
+          <p className="intro">
+            I work on robotic systems that connect perception, control and physical interaction.
+            I am especially interested in machines that can operate reliably outside carefully
+            controlled laboratory settings.
+          </p>
+
+          <div className="hero-links">
+            <a className="primary-link" href="#projects">
+              View projects <ArrowIcon />
+            </a>
+            <a className="icon-link" href="https://github.com/FelixtheFelinae" target="_blank" rel="noreferrer">
+              <GitHubIcon /> GitHub
+            </a>
+          </div>
+
+          <ul className="interest-list" aria-label="Research interests">
+            <li>Robot Design</li>
+            <li>Manipulation</li>
+            <li>Machine Perception</li>
+            <li>Embodied AI</li>
+          </ul>
+        </div>
+
+        <LunarScene />
+      </section>
+
+      <section className="content-section about-section" id="about">
+        <div className="section-kicker">
+          <span>About</span>
+        </div>
+        <div className="about-copy">
+          <h2>Research interests</h2>
+          <div className="prose-columns">
+            <p>
+              My interests sit across robotics hardware, perception and control. I enjoy working on
+              complete systems: from mechanical constraints and embedded implementation to the software
+              that turns sensing into useful action.
+            </p>
+            <p>
+              Recent work includes a wall-climbing quadruped, dexterous-hand integration and practical
+              perception-to-control pipelines. I use this site to keep the outcomes, decisions and
+              lessons from that work in one place.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="content-section" id="publications">
+        <div className="section-heading">
+          <div>
+            <p className="section-label">Research</p>
+            <h2>Publications</h2>
+          </div>
+          <p className="section-intro">
+            Papers and technical reports, listed with links to the manuscript, code and project page.
+          </p>
+        </div>
+        <div className="publication-status">
+          <div>
+            <h3>No formal publications listed yet</h3>
+            <p>
+              Until there is finished work to cite, implementation details and open-source records
+              are available in the projects section.
+            </p>
+          </div>
+          <a href="#projects">Explore projects <ArrowIcon /></a>
+        </div>
+      </section>
+
+      <section className="content-section" id="projects">
+        <div className="section-heading">
+          <div>
+            <p className="section-label">Work</p>
+            <h2>Projects</h2>
+          </div>
+          <p className="section-intro">
+            Robotics projects documented through the problem, the system and the contribution.
+          </p>
+        </div>
+
+        <div className="project-list">
+          {projects.map((project) => {
+            const internal = project.href === realToSimPath;
+            const copy = (
+              <div className="project-copy">
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                {project.status && <p className="project-status">{project.status}</p>}
+                <ul aria-label={`${project.title} topics`}>
+                  {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              </div>
+            );
+
+            return (
+              <a
+                className={`project-card project-${project.accent}`}
+                href={project.href}
+                target={internal ? undefined : "_blank"}
+                rel={internal ? undefined : "noreferrer"}
+                key={project.title}
+              >
+                {copy}
+                <span className="project-open" aria-hidden="true">
+                  {internal ? <ArrowIcon /> : <ExternalIcon />}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="content-section" id="blog">
+        <div className="section-heading">
+          <div>
+            <p className="section-label">Writing</p>
+            <h2>Notes</h2>
+          </div>
+          <p className="section-intro">
+            Short writing on research, engineering choices and life around the work.
+          </p>
+        </div>
+
+        <div className="note-list">
+          {notes.map((note) => {
+            const body = (
+              <>
+                <div className="note-meta"><span>{note.type}</span><span>{note.date}</span></div>
+                <h3>{note.title}</h3>
+                <p>{note.summary}</p>
+                {note.href && <span className="note-arrow"><ExternalIcon /></span>}
+              </>
+            );
+
+            return note.href ? (
+              <a className="note-row" href={note.href} target="_blank" rel="noreferrer" key={note.title}>
+                {body}
+              </a>
+            ) : (
+              <article className="note-row" key={note.title}>{body}</article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="contact-section" id="contact">
+        <div className="contact-grid">
+          <h2>Contact</h2>
+          <div>
+            <p>
+              I am interested in conversations about robots, embodied systems and practical hardware.
+              GitHub is currently the best place to find my work and get in touch.
+            </p>
+            <a className="primary-link" href="https://github.com/FelixtheFelinae" target="_blank" rel="noreferrer">
+              Find me on GitHub <ExternalIcon />
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
