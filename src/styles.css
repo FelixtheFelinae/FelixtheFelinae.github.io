@@ -8,7 +8,6 @@
   --pink: #D91B79;
   --lime: #B9D52B;
   --accent: color-mix(in srgb, var(--pink) 72%, var(--text));
-  --art: url("/lunar-day.jpg");
   --max-width: 1160px;
   --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
@@ -21,7 +20,6 @@
   --pink: #FF2B9C;
   --lime: #E3F43A;
   --accent: color-mix(in srgb, var(--pink) 83%, var(--text));
-  --art: url("/lunar-night.jpg");
 }
 
 :root {
@@ -48,6 +46,8 @@ body {
 a { color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { color: var(--ink-on-lime); background: var(--lime); }
+
+.site-shell { overflow-x: clip; }
 
 .site-header,
 main,
@@ -129,13 +129,51 @@ nav a:focus-visible {
   align-items: center;
   gap: clamp(30px, 5vw, 74px);
 }
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
 .hero-art {
   position: relative;
   min-width: 0;
   aspect-ratio: 6 / 5;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface) var(--art) 58% center / cover no-repeat;
+}
+.lunar-scene {
+  position: absolute;
+  inset: -12% clamp(-145px, calc((1160px - 100vw) / 2), -18px) -15% -12%;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(to right, transparent, #000 25%, #000 83%, transparent),
+    linear-gradient(to bottom, transparent, #000 20%, #000 68%, transparent);
+  mask-composite: intersect;
+}
+.lunar-scene::before,
+.lunar-scene::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  background-position: 64% center;
+  background-size: cover;
+}
+.lunar-scene::before {
+  background-image: url("/lunar-day.jpg");
+}
+.lunar-scene::after {
+  background-image: url("/lunar-night.jpg");
+  opacity: 0;
+}
+:root[data-theme="dark"] .lunar-scene::after { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lunar-scene::before,
+  .lunar-scene::after {
+    transform: translate(var(--scene-x, 0px), var(--scene-y, 0px));
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+  }
+  .hero-links .primary-link svg { transition: transform 180ms ease-out; }
+  .hero-links .primary-link:is(:hover, :focus-visible) svg { transform: translateX(4px); }
+  .project-open { transition: transform 180ms ease-out; }
+  .project-card:is(:hover, :focus-visible) .project-open { transform: translate(2px, -2px); }
 }
 .portrait {
   position: absolute;
@@ -496,7 +534,20 @@ footer {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .hero-art { aspect-ratio: 16 / 9; }
+  .hero-art { aspect-ratio: 16 / 8; }
+  .lunar-scene {
+    inset: -12% -20px -27%;
+    mask-image:
+      linear-gradient(to right, transparent, #000 17%, #000 91%, transparent),
+      linear-gradient(to bottom, transparent, #000 23%, #000 60%, transparent);
+  }
+  .lunar-scene::before,
+  .lunar-scene::after { background-position: 66% 53%; }
+  .portrait {
+    left: auto;
+    right: clamp(16px, 8vw, 52px);
+    bottom: 5%;
+  }
   .project-list { grid-template-columns: 1fr; }
   .about-section,
   .contact-grid {

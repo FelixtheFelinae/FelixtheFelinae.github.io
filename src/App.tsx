@@ -1,3 +1,4 @@
+import { LunarScene } from "./components/LunarScene";
 import { ThemeToggle } from "./components/ThemeToggle";
 
 const projects = [
@@ -111,10 +112,7 @@ export function App() {
             </ul>
           </div>
 
-          <div className="hero-art">
-            <img className="portrait portrait-day" src="/portrait-day.jpg" alt="FelixtheFelinae cybernetic cat portrait" width="400" height="400" />
-            <img className="portrait portrait-night" src="/portrait-night.jpg" alt="FelixtheFelinae cybernetic cat portrait" width="400" height="400" />
-          </div>
+          <LunarScene />
         </section>
 
         <section className="content-section about-section" id="about">
