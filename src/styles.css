@@ -286,6 +286,7 @@ nav a:focus-visible {
   border-top: 1px solid var(--line);
 }
 .section-heading h2,
+.notes-section h2,
 .contact-section h2 {
   margin: 0;
   font-family: var(--serif);
@@ -297,7 +298,6 @@ nav a:focus-visible {
 .section-intro,
 .publication-status p,
 .project-copy p,
-.note-row p,
 .contact-grid p {
   margin: 0;
   color: var(--muted);
@@ -309,7 +309,8 @@ nav a:focus-visible {
   align-items: end;
   gap: 48px;
 }
-.section-heading h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.section-heading h2,
+.notes-section h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
 .section-intro { line-height: 1.68; }
 
 .publication-status {
@@ -323,8 +324,7 @@ nav a:focus-visible {
   background: var(--surface);
 }
 .publication-status h3,
-.project-copy h3,
-.note-row h3 {
+.project-copy h3 {
   margin: 0;
   color: var(--text);
   font-family: var(--serif);
@@ -396,53 +396,11 @@ a.project-card:is(:hover, :focus-visible) { background: var(--highlight); }
   margin-top: 3px;
   color: var(--faint);
 }
-.project-open svg,
-.note-arrow svg {
+.project-open svg {
   width: 15px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.3;
-}
-
-.note-list {
-  border-top: 1px solid var(--line);
-}
-.note-row {
-  position: relative;
-  padding: 25px 40px 25px 0;
-  display: grid;
-  grid-template-columns: 145px minmax(220px, 0.9fr) minmax(250px, 1.2fr);
-  align-items: start;
-  gap: 27px;
-  border-bottom: 1px solid var(--line);
-  color: inherit;
-  text-decoration: none;
-}
-a.note-row {
-  transition: background 160ms ease;
-}
-a.note-row:hover,
-a.note-row:focus-visible {
-  background: var(--surface);
-}
-.note-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  color: var(--faint);
-  font-family: var(--sans);
-  font-size: 0.75rem;
-}
-.note-meta span:first-child { color: var(--accent); }
-.note-row p {
-  font-size: 0.94rem;
-  line-height: 1.68;
-}
-.note-arrow {
-  position: absolute;
-  top: 29px;
-  right: 8px;
-  color: var(--faint);
 }
 
 .contact-section {
@@ -536,11 +494,6 @@ footer {
     margin-bottom: 27px;
   }
   .publication-status { grid-template-columns: 1fr; gap: 14px; }
-  .note-row {
-    grid-template-columns: 1fr;
-    gap: 7px;
-  }
-  .note-meta { flex-direction: row; gap: 14px; }
 }
 
 @media (max-width: 500px) {

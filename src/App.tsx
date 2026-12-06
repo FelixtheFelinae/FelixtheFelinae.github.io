@@ -2,7 +2,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { RealToSim } from "./components/RealToSim";
 import { LunarScene } from "./components/LunarScene";
 import { ThemeToggle } from "./components/ThemeToggle";
-import { homeCopy, homePaths, noteCopy, projectCopy, realToSimPath, type Locale } from "./siteCopy";
+import { homeCopy, homePaths, projectCopy, realToSimPath, type Locale } from "./siteCopy";
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -180,38 +180,8 @@ function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="content-section" id="blog">
-        <div className="section-heading">
-          <div>
-            {copy.writing && <p className="section-label">{copy.writing}</p>}
-            <h2>{copy.nav[3]}</h2>
-          </div>
-          <p className="section-intro">
-            {copy.noteIntro}
-          </p>
-        </div>
-
-        <div className="note-list">
-          {noteCopy.map(({ href, ...translations }) => {
-            const note = translations[locale];
-            const body = (
-              <>
-                <div className="note-meta"><span>{note.type}</span><span>{note.date}</span></div>
-                <h3>{note.title}</h3>
-                <p>{note.summary}</p>
-                {href && <span className="note-arrow"><ExternalIcon /></span>}
-              </>
-            );
-
-            return href ? (
-              <a className="note-row" href={href} target="_blank" rel="noreferrer" key={note.title}>
-                {body}
-              </a>
-            ) : (
-              <article className="note-row" key={note.title}>{body}</article>
-            );
-          })}
-        </div>
+      <section className="content-section notes-section" id="blog" aria-labelledby="notes-title">
+        <h2 id="notes-title">{copy.nav[3]}</h2>
       </section>
 
       <section className="contact-section" id="contact">

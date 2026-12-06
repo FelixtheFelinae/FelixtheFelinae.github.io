@@ -22,8 +22,6 @@ export const homeCopy = {
     exploreProjects: "Explore projects",
     work: "Work",
     projectIntro: "Robotics projects documented through the problem, the system and the contribution.",
-    writing: "Writing",
-    noteIntro: "Short writing on research, engineering choices and life around the work.",
     contact: "I am interested in conversations about robots, embodied systems and practical hardware. GitHub is currently the best place to find my work and get in touch.",
     contactLink: "Find me on GitHub",
   },
@@ -45,8 +43,6 @@ export const homeCopy = {
     exploreProjects: "浏览项目",
     work: "",
     projectIntro: "这几年做过的项目，从爬壁四足、灵巧手到机器人仿真。",
-    writing: "",
-    noteIntro: "记一些做项目时遇到的问题，也写点研究之外的事。",
     contact: "如果你也对机器人、具身智能或硬件感兴趣，欢迎来聊。我的项目和开源代码都在 GitHub 上。",
     contactLink: "去 GitHub 找我",
   },
@@ -95,38 +91,6 @@ export const projectCopy = [
       description: "用文字、照片或视频做出带关节的模型，再用 OpenUSD 把这些模型摆成一个可供机器人使用的仿真场景。",
       tags: ["Real-to-Sim", "场景生成", "机器人仿真"],
       status: "原型开发中，代码暂未公开",
-    },
-  },
-];
-
-export const noteCopy = [
-  {
-    en: {
-      type: "Personal",
-      date: "Sep 2026",
-      title: "A quieter place for the work",
-      summary: "Rebuilding this site around clear research context, honest project records and room for longer notes as the work develops.",
-    },
-    zh: {
-      type: "个人随笔",
-      date: "2026 年 9 月",
-      title: "为什么重做这个网站",
-      summary: "想把自己在做什么讲清楚，也把项目里的取舍和踩过的坑记下来。以后有值得展开的话题，就在这里慢慢写。",
-    },
-  },
-  {
-    href: projectCopy[0].href,
-    en: {
-      type: "Project note",
-      date: "Aug 2026",
-      title: "Wall-climbing quadruped: system overview",
-      summary: "A compact introduction to the mechanical, adhesion and embedded-control ideas behind the platform.",
-    },
-    zh: {
-      type: "项目笔记",
-      date: "2026 年 8 月",
-      title: "爬壁四足机器人是怎么做的",
-      summary: "聊聊四条腿怎么做、脚底怎么吸住，以及控制板怎么驱动整台机器人。",
     },
   },
 ];
