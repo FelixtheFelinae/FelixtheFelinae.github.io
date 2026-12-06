@@ -98,9 +98,9 @@ function HomePage({ locale }: { locale: Locale }) {
           <div className="intro">
             <p>{copy.education}</p>
             <p>
-              {locale === "zh" ? "南京大学 " : "Intern at "}
+              {locale === "zh" ? "在南大 " : "Intern at "}
               <a href="https://www.soar-lab.org/">SOARLAB</a>
-              {locale === "zh" ? " 实习生" : ", NJU"}
+              {locale === "zh" ? " 实习" : ", NJU"}
             </p>
           </div>
 
@@ -120,12 +120,10 @@ function HomePage({ locale }: { locale: Locale }) {
       <section className="content-section" id="publications">
         <div className="section-heading">
           <div>
-            <p className="section-label">{copy.research}</p>
+            {copy.research && <p className="section-label">{copy.research}</p>}
             <h2>{copy.nav[1]}</h2>
           </div>
-          <p className="section-intro">
-            {copy.publicationIntro}
-          </p>
+          {copy.publicationIntro && <p className="section-intro">{copy.publicationIntro}</p>}
         </div>
         <div className="publication-status">
           <div>
@@ -141,7 +139,7 @@ function HomePage({ locale }: { locale: Locale }) {
       <section className="content-section" id="projects">
         <div className="section-heading">
           <div>
-            <p className="section-label">{copy.work}</p>
+            {copy.work && <p className="section-label">{copy.work}</p>}
             <h2>{copy.nav[2]}</h2>
           </div>
           <p className="section-intro">
@@ -185,7 +183,7 @@ function HomePage({ locale }: { locale: Locale }) {
       <section className="content-section" id="blog">
         <div className="section-heading">
           <div>
-            <p className="section-label">{copy.writing}</p>
+            {copy.writing && <p className="section-label">{copy.writing}</p>}
             <h2>{copy.nav[3]}</h2>
           </div>
           <p className="section-intro">
