@@ -6,7 +6,12 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rolldownOptions: {
-      input: ["index.html", "projects/real-to-sim/index.html"],
+      input: [
+        "index.html",
+        "projects/real-to-sim/index.html",
+        "zh/index.html",
+        "zh/projects/real-to-sim/index.html",
+      ],
     },
   },
 });

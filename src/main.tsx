@@ -7,7 +7,10 @@ const root = document.getElementById("root")!;
 
 createRoot(root).render(
   <StrictMode>
-    <App projectPage={root.dataset.page === "real-to-sim"} />
+    <App
+      locale={document.documentElement.lang === "zh-CN" ? "zh" : "en"}
+      projectPage={root.dataset.page === "real-to-sim"}
+    />
   </StrictMode>,
 );
 

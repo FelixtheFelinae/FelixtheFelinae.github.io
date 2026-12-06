@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 type Theme = "light" | "dark";
 const storageKey = "site-theme";
 
-export function ThemeToggle() {
+export function ThemeToggle({ label }: { label: string }) {
   const [theme, setTheme] = useState<Theme>(
     document.documentElement.dataset.theme === "dark" ? "dark" : "light",
   );
@@ -41,7 +41,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <button className="theme-toggle" type="button" aria-label="Night mode" aria-pressed={theme === "dark"} onClick={toggleTheme}>
+    <button className="theme-toggle" type="button" aria-label={label} aria-pressed={theme === "dark"} onClick={toggleTheme}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="4" />
         <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />

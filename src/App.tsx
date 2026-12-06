@@ -1,53 +1,8 @@
-import { useEffect } from "react";
-import { RealToSim, realToSimPath } from "./components/RealToSim";
+import { useEffect, useSyncExternalStore } from "react";
+import { RealToSim } from "./components/RealToSim";
 import { LunarScene } from "./components/LunarScene";
 import { ThemeToggle } from "./components/ThemeToggle";
-
-const projects = [
-  {
-    title: "Wall-Climbing Quadruped",
-    description:
-      "A quadruped robot with active suction feet for free-form surface adhesion, built around an STM32F407 controller and twelve bus servos.",
-    tags: ["Robot design", "Embedded control", "Active suction"],
-    href: "https://github.com/FelixtheFelinae/wall-climbing-quadruped",
-    accent: "lime",
-  },
-  {
-    title: "Dexterous Hand Expansion for Leju Kuavo",
-    description:
-      "Integration work extending the Leju Kuavo humanoid platform with dexterous-hand capabilities and a practical control interface.",
-    tags: ["Humanoid robotics", "Dexterous hand", "Python"],
-    href: "https://github.com/FelixtheFelinae/Dexterous-Hand-Expansion-for-Leju-Kuavo",
-    accent: "magenta",
-  },
-  {
-    title: "SceneCreator: Real-to-Sim Scene Generation",
-    description:
-      "A research prototype that builds articulated simulation assets from text, photos and videos and assembles them into OpenUSD scenes.",
-    tags: ["Real-to-Sim", "Scene generation", "Robot simulation"],
-    status: "Private research prototype",
-    href: realToSimPath,
-    accent: "lime",
-  },
-];
-
-const notes = [
-  {
-    type: "Personal",
-    date: "Sep 2026",
-    title: "A quieter place for the work",
-    summary:
-      "Rebuilding this site around clear research context, honest project records and room for longer notes as the work develops.",
-  },
-  {
-    type: "Project note",
-    date: "Aug 2026",
-    title: "Wall-climbing quadruped: system overview",
-    summary:
-      "A compact introduction to the mechanical, adhesion and embedded-control ideas behind the platform.",
-    href: "https://github.com/FelixtheFelinae/wall-climbing-quadruped",
-  },
-];
+import { homeCopy, homePaths, noteCopy, projectCopy, realToSimPath, type Locale } from "./siteCopy";
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -67,36 +22,56 @@ const ExternalIcon = () => (
   </svg>
 );
 
-const Navigation = ({ className = "", home }: { className?: string; home: string }) => (
-  <nav className={className} aria-label="Primary navigation">
-    <a href={`${home}#about`}>About</a>
-    <a href={`${home}#publications`}>Publications</a>
-    <a href={`${home}#projects`}>Projects</a>
-    <a href={`${home}#blog`}>Notes</a>
-    <a href={`${home}#contact`}>Contact</a>
-  </nav>
-);
+const sectionIds = ["about", "publications", "projects", "blog", "contact"];
 
-export function App({ projectPage }: { projectPage: boolean }) {
-  const home = projectPage ? "/" : "";
+function Navigation({ className, home, locale }: { className?: string; home: string; locale: Locale }) {
+  const copy = homeCopy[locale];
+  return (
+    <nav className={className} aria-label={copy.navLabel}>
+      {sectionIds.map((id, index) => <a href={`${home}#${id}`} key={id}>{copy.nav[index]}</a>)}
+    </nav>
+  );
+}
+
+function subscribeToHash(listener: () => void) {
+  window.addEventListener("hashchange", listener);
+  return () => window.removeEventListener("hashchange", listener);
+}
+
+function LanguageLink({ locale, projectPage }: { locale: Locale; projectPage: boolean }) {
+  const alternate = locale === "zh" ? "en" : "zh";
+  const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash);
+  const destination = homePaths[alternate] + (projectPage ? realToSimPath : hash);
+
+  return (
+    <a className="language-link" href={destination} hrefLang={alternate} lang={alternate}>
+      {alternate === "zh" ? "中文" : "English"}
+    </a>
+  );
+}
+
+export function App({ projectPage, locale }: { projectPage: boolean; locale: Locale }) {
+  const home = projectPage ? homePaths[locale] : "";
+  const copy = homeCopy[locale];
 
   return (
     <div className="site-shell">
       <header className="site-header">
-        <a className="wordmark" href={`${home}#home`} aria-label="Zimo Zhou, home">
+        <a className="wordmark" href={`${home}#home`} aria-label={copy.homeLabel}>
           Zimo Zhou
         </a>
         <div className="header-controls">
-          <Navigation className="desktop-nav" home={home} />
+          <Navigation className="desktop-nav" home={home} locale={locale} />
           <details className="mobile-menu">
-            <summary>Menu</summary>
-            <Navigation home={home} />
+            <summary>{copy.menu}</summary>
+            <Navigation home={home} locale={locale} />
           </details>
-          <ThemeToggle />
+          <LanguageLink locale={locale} projectPage={projectPage} />
+          <ThemeToggle label={copy.themeLabel} />
         </div>
       </header>
 
-      {projectPage ? <RealToSim /> : <HomePage />}
+      {projectPage ? <RealToSim locale={locale} /> : <HomePage locale={locale} />}
 
       <footer>
         <span>© 2026 Zimo Zhou</span>
@@ -105,7 +80,9 @@ export function App({ projectPage }: { projectPage: boolean }) {
   );
 }
 
-function HomePage() {
+function HomePage({ locale }: { locale: Locale }) {
+  const copy = homeCopy[locale];
+
   useEffect(() => {
     // Direct links can arrive before React has rendered the section targets.
     const section = document.getElementById(window.location.hash.slice(1));
@@ -116,16 +93,20 @@ function HomePage() {
     <main id="home">
       <section className="hero" id="about" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">Agentic Robotics</p>
+          <p className="eyebrow">{copy.field}</p>
           <h1 id="hero-title">Zimo Zhou</h1>
           <div className="intro">
-            <p>HUST BME ’28</p>
-            <p>Intern at <a href="https://www.soar-lab.org/">SOARLAB</a>, NJU</p>
+            <p>{copy.education}</p>
+            <p>
+              {locale === "zh" ? "南京大学 " : "Intern at "}
+              <a href="https://www.soar-lab.org/">SOARLAB</a>
+              {locale === "zh" ? " 实习生" : ", NJU"}
+            </p>
           </div>
 
           <div className="hero-links">
             <a className="primary-link" href="#projects">
-              View projects <ArrowIcon />
+              {copy.viewProjects} <ArrowIcon />
             </a>
             <a className="icon-link" href="https://github.com/FelixtheFelinae" target="_blank" rel="noreferrer">
               <GitHubIcon /> GitHub
@@ -133,51 +114,51 @@ function HomePage() {
           </div>
         </div>
 
-        <LunarScene />
+        <LunarScene portraitLabel={copy.avatarLabel} />
       </section>
 
       <section className="content-section" id="publications">
         <div className="section-heading">
           <div>
-            <p className="section-label">Research</p>
-            <h2>Publications</h2>
+            <p className="section-label">{copy.research}</p>
+            <h2>{copy.nav[1]}</h2>
           </div>
           <p className="section-intro">
-            Papers and technical reports, listed with links to the manuscript, code and project page.
+            {copy.publicationIntro}
           </p>
         </div>
         <div className="publication-status">
           <div>
-            <h3>No formal publications listed yet</h3>
+            <h3>{copy.publicationStatus}</h3>
             <p>
-              Until there is finished work to cite, implementation details and open-source records
-              are available in the projects section.
+              {copy.publicationNote}
             </p>
           </div>
-          <a href="#projects">Explore projects <ArrowIcon /></a>
+          <a href="#projects">{copy.exploreProjects} <ArrowIcon /></a>
         </div>
       </section>
 
       <section className="content-section" id="projects">
         <div className="section-heading">
           <div>
-            <p className="section-label">Work</p>
-            <h2>Projects</h2>
+            <p className="section-label">{copy.work}</p>
+            <h2>{copy.nav[2]}</h2>
           </div>
           <p className="section-intro">
-            Robotics projects documented through the problem, the system and the contribution.
+            {copy.projectIntro}
           </p>
         </div>
 
         <div className="project-list">
-          {projects.map((project) => {
-            const internal = project.href === realToSimPath;
-            const copy = (
+          {projectCopy.map(({ href, accent, ...translations }) => {
+            const internal = href === realToSimPath;
+            const project = translations[locale];
+            const body = (
               <div className="project-copy">
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 {project.status && <p className="project-status">{project.status}</p>}
-                <ul aria-label={`${project.title} topics`}>
+                <ul aria-label={copy.topics(project.title)}>
                   {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
               </div>
@@ -185,13 +166,13 @@ function HomePage() {
 
             return (
               <a
-                className={`project-card project-${project.accent}`}
-                href={project.href}
+                className={`project-card project-${accent}`}
+                href={internal ? homePaths[locale] + href : href}
                 target={internal ? undefined : "_blank"}
                 rel={internal ? undefined : "noreferrer"}
                 key={project.title}
               >
-                {copy}
+                {body}
                 <span className="project-open" aria-hidden="true">
                   {internal ? <ArrowIcon /> : <ExternalIcon />}
                 </span>
@@ -204,27 +185,28 @@ function HomePage() {
       <section className="content-section" id="blog">
         <div className="section-heading">
           <div>
-            <p className="section-label">Writing</p>
-            <h2>Notes</h2>
+            <p className="section-label">{copy.writing}</p>
+            <h2>{copy.nav[3]}</h2>
           </div>
           <p className="section-intro">
-            Short writing on research, engineering choices and life around the work.
+            {copy.noteIntro}
           </p>
         </div>
 
         <div className="note-list">
-          {notes.map((note) => {
+          {noteCopy.map(({ href, ...translations }) => {
+            const note = translations[locale];
             const body = (
               <>
                 <div className="note-meta"><span>{note.type}</span><span>{note.date}</span></div>
                 <h3>{note.title}</h3>
                 <p>{note.summary}</p>
-                {note.href && <span className="note-arrow"><ExternalIcon /></span>}
+                {href && <span className="note-arrow"><ExternalIcon /></span>}
               </>
             );
 
-            return note.href ? (
-              <a className="note-row" href={note.href} target="_blank" rel="noreferrer" key={note.title}>
+            return href ? (
+              <a className="note-row" href={href} target="_blank" rel="noreferrer" key={note.title}>
                 {body}
               </a>
             ) : (
@@ -236,14 +218,13 @@ function HomePage() {
 
       <section className="contact-section" id="contact">
         <div className="contact-grid">
-          <h2>Contact</h2>
+          <h2>{copy.nav[4]}</h2>
           <div>
             <p>
-              I am interested in conversations about robots, embodied systems and practical hardware.
-              GitHub is currently the best place to find my work and get in touch.
+              {copy.contact}
             </p>
             <a className="primary-link" href="https://github.com/FelixtheFelinae" target="_blank" rel="noreferrer">
-              Find me on GitHub <ExternalIcon />
+              {copy.contactLink} <ExternalIcon />
             </a>
           </div>
         </div>

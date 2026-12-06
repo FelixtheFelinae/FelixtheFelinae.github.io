@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-export function LunarScene() {
+export function LunarScene({ portraitLabel }: { portraitLabel: string }) {
   const artwork = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -45,8 +45,8 @@ export function LunarScene() {
   return (
     <div className="hero-art" ref={artwork}>
       <div className="lunar-scene" aria-hidden="true" />
-      <img className="portrait portrait-day" src="/portrait-day.jpg" alt="FelixtheFelinae cybernetic cat portrait" width="400" height="400" />
-      <img className="portrait portrait-night" src="/portrait-night.jpg" alt="FelixtheFelinae cybernetic cat portrait" width="400" height="400" />
+      <img className="portrait portrait-day" src="/portrait-day.jpg" alt={portraitLabel} width="400" height="400" />
+      <img className="portrait portrait-night" src="/portrait-night.jpg" alt={portraitLabel} width="400" height="400" />
     </div>
   );
 }
