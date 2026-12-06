@@ -381,7 +381,7 @@ nav a:focus-visible {
 .project-card {
   padding: clamp(18px, 3vw, 32px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   border: 1px solid var(--line);
   border-top: 3px solid var(--project-accent);
@@ -393,14 +393,18 @@ nav a:focus-visible {
 }
 .project-lime { --project-accent: var(--lime); }
 .project-magenta { --project-accent: var(--pink); }
-.project-card:hover,
-.project-card:focus-visible { background: var(--highlight); }
+a.project-card { grid-template-columns: minmax(0, 1fr) auto; }
+a.project-card:is(:hover, :focus-visible) { background: var(--highlight); }
 .project-copy { max-width: 760px; }
 .project-copy h3 { font-size: 1.5rem; }
 .project-copy p {
   max-width: 700px;
   margin-top: 9px;
   line-height: 1.68;
+}
+.project-copy .project-status {
+  color: var(--accent);
+  font-size: 0.85rem;
 }
 .project-copy ul {
   margin: 15px 0 0;

@@ -18,6 +18,14 @@ const projects = [
     href: "https://github.com/FelixtheFelinae/Dexterous-Hand-Expansion-for-Leju-Kuavo",
     accent: "magenta",
   },
+  {
+    title: "Real-to-Sim Scene Generation",
+    description:
+      "An experimental workflow that turns observations of real-world setups into simulation scenes for robotics research.",
+    tags: ["Real-to-Sim", "Scene generation", "Robot simulation"],
+    status: "Private prototype. Open-source release under consideration.",
+    accent: "lime",
+  },
 ];
 
 const notes = [
@@ -170,24 +178,28 @@ export function App() {
           </div>
 
           <div className="project-list">
-            {projects.map((project) => (
-              <a
-                className={`project-card project-${project.accent}`}
-                href={project.href}
-                target="_blank"
-                rel="noreferrer"
-                key={project.title}
-              >
+            {projects.map((project) => {
+              const className = `project-card project-${project.accent}`;
+              const copy = (
                 <div className="project-copy">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
+                  {project.status && <p className="project-status">{project.status}</p>}
                   <ul aria-label={`${project.title} topics`}>
                     {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                   </ul>
                 </div>
-                <span className="project-open" aria-label="Open project"><ExternalIcon /></span>
-              </a>
-            ))}
+              );
+
+              return project.href ? (
+                <a className={className} href={project.href} target="_blank" rel="noreferrer" key={project.title}>
+                  {copy}
+                  <span className="project-open" aria-label="Open project"><ExternalIcon /></span>
+                </a>
+              ) : (
+                <article className={className} key={project.title}>{copy}</article>
+              );
+            })}
           </div>
         </section>
 
