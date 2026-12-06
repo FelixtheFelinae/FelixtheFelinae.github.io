@@ -120,7 +120,7 @@ function HomePage() {
           <h1 id="hero-title">Zimo Zhou</h1>
           <div className="intro">
             <p>HUST BME ’28</p>
-            <p>Intern at <a href="https://www.soar-lab.org/">SOARLAB</a>, Nanjing University</p>
+            <p>Intern at <a href="https://www.soar-lab.org/">SOARLAB</a>, NJU</p>
           </div>
 
           <div className="hero-links">
