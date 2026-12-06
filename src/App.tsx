@@ -119,8 +119,8 @@ function HomePage() {
           <p className="eyebrow">Agentic Robotics</p>
           <h1 id="hero-title">Zimo Zhou</h1>
           <div className="intro">
-            <p>Undergraduate at Huazhong University of Science and Technology (2024 entry)</p>
-            <p>Intern at SOAR Lab, Nanjing University</p>
+            <p>HUST BME ’28</p>
+            <p>Intern at <a href="https://www.soar-lab.org/">SOARLAB</a>, Nanjing University</p>
           </div>
 
           <div className="hero-links">

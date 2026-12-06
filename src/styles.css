@@ -220,6 +220,11 @@ nav a:focus-visible {
   line-height: 1.72;
 }
 .intro p + p { margin-top: 6px; }
+.intro a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .hero-links {
   margin-top: 25px;
   display: flex;
