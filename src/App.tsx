@@ -1,3 +1,5 @@
+import { ThemeToggle } from "./components/ThemeToggle";
+
 const projects = [
   {
     title: "Wall-Climbing Quadruped",
@@ -5,7 +7,7 @@ const projects = [
       "A quadruped robot with active suction feet for free-form surface adhesion, built around an STM32F407 controller and twelve bus servos.",
     tags: ["Robot design", "Embedded control", "Active suction"],
     href: "https://github.com/FelixtheFelinae/wall-climbing-quadruped",
-    accent: "violet",
+    accent: "lime",
   },
   {
     title: "Dexterous Hand Expansion for Leju Kuavo",
@@ -66,29 +68,22 @@ const Navigation = ({ className = "" }: { className?: string }) => (
 export function App() {
   return (
     <div className="site-shell">
-      <div className="ambient-backdrop" aria-hidden="true">
-        <div className="aurora-wash" />
-        <div className="star-field" />
-      </div>
-
       <header className="site-header">
         <a className="wordmark" href="#home" aria-label="Zimo Zhou, home">
           Zimo Zhou
         </a>
-        <Navigation className="desktop-nav" />
-        <details className="mobile-menu">
-          <summary>Menu</summary>
-          <Navigation />
-        </details>
+        <div className="header-controls">
+          <Navigation className="desktop-nav" />
+          <details className="mobile-menu">
+            <summary>Menu</summary>
+            <Navigation />
+          </details>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main id="home">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="portrait-wrap">
-            <div className="portrait-halo" aria-hidden="true" />
-            <img src="/nova07.png" alt="FelixtheFelinae cybernetic cat portrait" />
-          </div>
-
           <div className="hero-copy">
             <p className="eyebrow">Robotics and embodied intelligence</p>
             <h1 id="hero-title">Zimo Zhou</h1>
@@ -114,6 +109,11 @@ export function App() {
               <li>Machine Perception</li>
               <li>Embodied AI</li>
             </ul>
+          </div>
+
+          <div className="hero-art">
+            <img className="portrait portrait-day" src="/portrait-day.jpg" alt="FelixtheFelinae cybernetic cat portrait" width="400" height="400" />
+            <img className="portrait portrait-night" src="/portrait-night.jpg" alt="FelixtheFelinae cybernetic cat portrait" width="400" height="400" />
           </div>
         </section>
 
