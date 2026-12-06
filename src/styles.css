@@ -134,6 +134,9 @@ nav a:focus-visible {
   position: relative;
   z-index: 1;
 }
+@media (min-width: 781px) {
+  .hero-copy { top: -22px; }
+}
 .hero-art {
   position: relative;
   min-width: 0;
@@ -141,11 +144,15 @@ nav a:focus-visible {
 }
 .lunar-scene {
   position: absolute;
-  inset: -12% clamp(-145px, calc((1160px - 100vw) / 2), -18px) -15% -12%;
+  top: 50%;
+  right: clamp(-220px, calc((var(--max-width) - 100vw) / 2), -24px);
+  width: min(100vw, 1360px);
+  aspect-ratio: 2 / 1;
+  transform: translateY(-48%);
   pointer-events: none;
   mask-image:
-    linear-gradient(to right, transparent, #000 25%, #000 83%, transparent),
-    linear-gradient(to bottom, transparent, #000 20%, #000 68%, transparent);
+    linear-gradient(to right, transparent, #000 19%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 78%, transparent);
   mask-composite: intersect;
 }
 .lunar-scene::before,
@@ -153,14 +160,14 @@ nav a:focus-visible {
   content: "";
   position: absolute;
   inset: -14px;
-  background-position: 64% center;
+  background-position: center;
   background-size: cover;
 }
 .lunar-scene::before {
-  background-image: url("/lunar-day.jpg");
+  background-image: url("/lunar-day-expanded.jpg");
 }
 .lunar-scene::after {
-  background-image: url("/lunar-night.jpg");
+  background-image: url("/lunar-night-expanded.jpg");
   opacity: 0;
 }
 :root[data-theme="dark"] .lunar-scene::after { opacity: 1; }
@@ -496,13 +503,16 @@ footer {
   }
   .hero-art { aspect-ratio: 16 / 8; }
   .lunar-scene {
-    inset: -12% -20px -27%;
+    inset: -7% -20px -18%;
+    width: auto;
+    aspect-ratio: auto;
+    transform: none;
     mask-image:
-      linear-gradient(to right, transparent, #000 17%, #000 91%, transparent),
-      linear-gradient(to bottom, transparent, #000 23%, #000 60%, transparent);
+      linear-gradient(to right, transparent, #000 12%, #000 94%, transparent),
+      linear-gradient(to bottom, transparent, #000 16%, #000 76%, transparent);
   }
   .lunar-scene::before,
-  .lunar-scene::after { background-position: 66% 53%; }
+  .lunar-scene::after { inset: 0; }
   .portrait {
     left: auto;
     right: clamp(16px, 8vw, 52px);
