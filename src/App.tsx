@@ -109,7 +109,7 @@ function HomePage({ locale }: { locale: Locale }) {
           </div>
 
           <p className="research-focus">
-            {copy.researchFocus} <strong lang="en">Agentic Robotics</strong>{locale === "zh" ? "。" : "."}
+            {copy.researchFocus} <strong lang="en">Agentic Robotics</strong>{locale === "en" && "."}
           </p>
 
           <div className="hero-links">

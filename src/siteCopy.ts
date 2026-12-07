@@ -33,7 +33,7 @@ export const homeCopy = {
     themeLabel: "夜间模式",
     avatarLabel: "FelixtheFelinae 的机械猫头像",
     topics: (title: string) => `${title}的主题`,
-    researchFocus: "我目前关注",
+    researchFocus: "研究兴趣",
     education: "华科 BME ’28",
     viewProjects: "查看项目",
     research: "",
