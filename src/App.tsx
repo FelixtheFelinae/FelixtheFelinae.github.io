@@ -98,7 +98,6 @@ function HomePage({ locale }: { locale: Locale }) {
     <main id="home">
       <section className="hero" id="about" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">{copy.field}</p>
           <h1 id="hero-title">Zimo Zhou</h1>
           <div className="intro">
             <p>{copy.education}</p>
@@ -108,6 +107,10 @@ function HomePage({ locale }: { locale: Locale }) {
               {locale === "zh" ? " 实习" : ", NJU"}
             </p>
           </div>
+
+          <p className="research-focus">
+            {copy.researchFocus} <strong lang="en">Agentic Robotics</strong>{locale === "zh" ? "。" : "."}
+          </p>
 
           <div className="hero-links">
             <a className="primary-link" href="#projects">

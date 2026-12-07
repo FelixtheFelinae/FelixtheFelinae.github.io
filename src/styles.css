@@ -225,6 +225,14 @@ nav a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.research-focus {
+  margin-top: 18px;
+  color: var(--muted);
+}
+.research-focus strong {
+  color: var(--text);
+  font-weight: 650;
+}
 .hero-links {
   margin-top: 25px;
   display: flex;
